@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maşın futbolu</title>
+<meta name="description" content="İki nəfərlik onlayn 3D maşın futbolu. Oyun yarat, linki dostuna göndər, 5 qol vuran qalibdir.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="setup">
+<canvas id="view" aria-label="3D oyun səhnəsi"></canvas>
+
+<main class="panel" id="setup">
+  <h1>Maşın futbolu</h1>
+  <p id="intro">İki maşın, bir top. 5 qol vuran qalibdir.</p>
+  <form id="form" autocomplete="off">
+    <label for="name">Oyunçu adı</label>
+    <input id="name" maxlength="16" required placeholder="Adını yaz">
+    <label for="plate">Maşının nömrəsi</label>
+    <div class="plate"><span aria-hidden="true"><i></i>AZ</span><input id="plate" maxlength="10" required placeholder="10-AA-777" autocapitalize="characters" spellcheck="false"></div>
+    <fieldset id="carPick">
+      <legend>Maşın</legend>
+      <label class="q07"><input type="radio" name="car" value="q07" checked><span>Changan Q07</span></label>
+      <label class="sport"><input type="radio" name="car" value="sport"><span>İdman maşını</span></label>
+    </fieldset>
+    <button class="primary" id="go" disabled>Oyun yarat</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+</main>
+
+<section class="panel" id="wait">
+  <h2 id="waitTitle">Otaq hazırlanır…</h2>
+  <div id="share" hidden>
+    <p>Bu linki dostuna göndər. O açıb qoşulan kimi oyun başlayacaq.</p>
+    <input id="link" readonly aria-label="Oyunun linki">
+    <button class="primary" id="copy" type="button">Linki kopyala</button>
+    <p class="note">Bu səhifəni bağlama, yoxsa link işləməz.</p>
+  </div>
+  <button class="plain" id="cancel" type="button">Geri qayıt</button>
+</section>
+
+<section id="hud" aria-live="off">
+  <div class="board">
+    <div class="team" id="team0"><b></b><small></small></div>
+    <div class="score"><span id="s0">0</span><span id="s1">0</span></div>
+    <div class="team" id="team1"><b></b><small></small></div>
+  </div>
+  <div class="boost" id="boost"><span>Sürət</span><div><i></i></div></div>
+  <p class="keys" id="keys">WASD və ya oxlar: sür · Shift: sürətlən · Space: əl əyləci</p>
+  <div class="touch" id="touch">
+    <div><button data-k="l" aria-label="Sola">◀</button><button data-k="r" aria-label="Sağa">▶</button></div>
+    <div><button data-k="h">Əyləc</button><button data-k="b">Geri</button><button data-k="s">Sürət</button><button data-k="f" class="gas">Qaz</button></div>
+  </div>
+</section>
+
+<div id="big" role="status"><strong></strong><span></span></div>
+
+<section class="panel" id="over">
+  <h2 id="winner"></h2>
+  <p id="final"></p>
+  <button class="primary" id="again" type="button">Yenidən oyna</button>
+  <button class="plain" id="leave" type="button">Oyundan çıx</button>
+</section>
+
+<script>
+  if (location.protocol === 'file:') {
+    document.getElementById('error').textContent = 'Oyun fayl kimi açılanda işləmir. GitHub Pages linkindən və ya lokal serverdən aç (README.md-ə bax).';
+  }
+</script>
+<script src="vendor/peerjs.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
